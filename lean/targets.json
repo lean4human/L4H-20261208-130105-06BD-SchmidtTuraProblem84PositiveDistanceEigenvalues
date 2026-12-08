@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130105-06BD-SchmidtTuraProblem84PositiveDistanceEigenvalues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite connected threshold graph on $n\\ge 2$ vertices, and let $D(G)=(d_G(u,v))_{u,v\\in V(G)}$ be its real distance matrix, where $d_G(u,v)$ is the shortest-path length from $u$ to $v$. Write $i_+(D(G))$ for the number of strictly positive eigenvalues of $D(G)$, counted with multiplicity. Does every such graph satisfy the following inequality?\n\n$$i_+(D(G))\\le \\left\\lfloor\\frac{n+4}{6}\\right\\rfloor$$",
+          "title": "Schmidt–Tura Problem 8.4 on positive distance eigenvalues of threshold graphs",
+          "value": "The proposed bound depends only on the number of vertices. It limits the positive part of the distance spectrum while allowing the number and sizes of the alternating creation runs to vary. The source family attains the bound for infinitely many orders."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n\\ge 2$ 个顶点的有限连通阈值图，$D(G)=(d_G(u,v))_{u,v\\in V(G)}$ 是它的实距离矩阵，其中 $d_G(u,v)$ 是从 $u$ 到 $v$ 的最短路长度。记 $i_+(D(G))$ 为 $D(G)$ 的严格正特征值个数，按重数计。每个这样的图是否都满足下式？\n\n$$i_+(D(G))\\le \\left\\lfloor\\frac{n+4}{6}\\right\\rfloor$$",
+          "title": "Schmidt–Tura 关于阈值图正距离特征值个数的问题 8.4",
+          "value": "所问的上界只取决于顶点个数。无论构造序列中交替出现的段有多少、每段多长，这个上界都约束距离谱中正特征值的个数。原文构造对无穷多个阶数达到该上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dionatan R. Schmidt",
+          "Fernando C. Tura"
+        ],
+        "locator": "arXiv:2612.02794v1, §8, p. 19, Problem 8.4, under “The maximum number of positive eigenvalues”.",
+        "path": "README.md",
+        "prior_credit": "Schmidt and Tura pose the uniform bound in Problem 8.4. They report exhaustive computation of the exact maximum for 2 ≤ n ≤ 18. Their Example 6.9(b) proves attainment for n = 6k + 2 with integer k ≥ 1. TrureTuring contributors prove the uniform upper bound in ThresholdDistance.problem84 at the cited revision, via the positive-count identity at zero and an estimate on the dual tridiagonal matrix.",
+        "revision": "cf42ac9458b09aa7a25cbd90bbb5055826f652de",
+        "sha256": "0bb1e6ad8ccad32e6558a88fe7eae60eac00ab0ff3be61935b662fb7dfeb0f6b"
+      },
+      "state": "preparing",
+      "target_digest": "4f605018de1066c0818d58e12ab988769f33a84521ea8f85dbdfe9461d34c8c9"
+    }
+  }
 }
