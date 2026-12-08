@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite connected threshold graph on $n\\ge 2$ vertices",
+      "id": "finite-order",
+      "lean_fragment": "∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    2 ≤ Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 2$, the graph is connected exactly when the last vertex is adjacent to all earlier vertices.",
+      "id": "connected-threshold-creation",
+      "lean_fragment": "∃ h : ℕ, ∃ cell : V → Fin (2 * (h + 1)),\n    Function.Surjective cell ∧\n      ∀ v w, G.Adj v w ↔ v ≠ w ∧ (max (cell v) (cell w)).val % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $d_G(u,v)$ is the shortest-path length from $u$ to $v$.",
+      "id": "real-shortest-path-distance",
+      "lean_fragment": "fun v w => (G.dist v w : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of strictly positive eigenvalues of $D(G)$, counted with multiplicity.",
+      "id": "strict-positivity-multiplicity",
+      "lean_fragment": "(Finset.univ.filter (fun i => 0 < (schmidtTuraDistance_hermitian G).eigenvalues i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$i_+(D(G))\\le \\left\\lfloor\\frac{n+4}{6}\\right\\rfloor$$",
+      "id": "uniform-floor-bound",
+      "lean_fragment": "schmidtTuraPositiveCount G ≤ (Fintype.card V + 4) / 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf42ac9458b09aa7a25cbd90bbb5055826f652de",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the order of any finite connected threshold graph controls the number of positive eigenvalues of its real shortest-path distance matrix by this uniform bound.",
+      "credit": "Dionatan R. Schmidt and Fernando C. Tura posed the order bound in the 1 December 2026 preprint. They report exact maxima for orders 2 through 18 and prove attainment for orders 6k+2 with k at least one in Example 6.9(b). The later proof of the uniform upper bound is TrureTuring's ThresholdDistance.problem84. The Git author of the originating Lean proof commit 10dd3fd29bb7737af74ccb0b52a393793c4051f6 is ElonSG.",
+      "motivation": "The paper bounds the count in terms of the number of levels and gives examples attaining the proposed bound by order.",
+      "statement": "Let $G$ be a finite connected threshold graph on $n\\ge 2$ vertices, and let $D(G)=(d_G(u,v))_{u,v\\in V(G)}$ be its real distance matrix, where $d_G(u,v)$ is the shortest-path length from $u$ to $v$. Write $i_+(D(G))$ for the number of strictly positive eigenvalues of $D(G)$, counted with multiplicity. Does every such graph satisfy the following inequality?\n\n$$i_+(D(G))\\le \\left\\lfloor\\frac{n+4}{6}\\right\\rfloor$$",
+      "title": "Schmidt–Tura Problem 8.4 on positive distance eigenvalues of threshold graphs"
+    },
+    "zh": {
+      "contribution": "题目询问任意有限连通阈值图的实最短路距离矩阵中，按重数计算的严格正特征值个数，是否都满足只依赖顶点数的统一上界。",
+      "credit": "Dionatan R. Schmidt 与 Fernando C. Tura 在 2026 年 12 月 1 日的预印本提出问题 8.4，报告阶数 2 至 18 的穷举结果，并在例 6.9(b) 证明阶数为 6k+2 的图族达到上界。TrureTuring 随后的 ThresholdDistance.problem84 给出统一上界，最初 Lean 证明提交的 Git 作者为 ElonSG。",
+      "motivation": "论文用构造序列的层数约束正距离特征值个数，并给出达到所问顶点数上界的图族。",
+      "statement": "设 $G$ 是有 $n\\ge 2$ 个顶点的有限连通阈值图，$D(G)=(d_G(u,v))_{u,v\\in V(G)}$ 是它的实距离矩阵，其中 $d_G(u,v)$ 是从 $u$ 到 $v$ 的最短路长度。记 $i_+(D(G))$ 为 $D(G)$ 的严格正特征值个数，按重数计。每个这样的图是否都满足下式？\n\n$$i_+(D(G))\\le \\left\\lfloor\\frac{n+4}{6}\\right\\rfloor$$",
+      "title": "Schmidt–Tura 关于阈值图正距离特征值个数的问题 8.4"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130105-06BD-SchmidtTuraProblem84PositiveDistanceEigenvalues",
+  "review_scope": {
+    "boundary_cases": "At order two the connected graph is K₂, its distance eigenvalues are 1 and −1, and the bound is one. Sections 2.1 and 2.2 give the n ≥ 2 convention. Zero eigenvalues are excluded by the strict inequality in the filter.",
+    "correspondence": {
+      "conclusion": "For each graph in the stated class, the number of strictly positive eigenvalues counted with multiplicity is at most the floor of (n + 4)/6.",
+      "correspondence": "The frozen bilingual statement and Lean use the same graph class, order, distance entries, positivity test, multiplicity and natural-number quotient.",
+      "definitions": "Section 1 defines the shortest-path distance matrix and counts positive eigenvalues with multiplicity. Its creation sequence (1.1) and §2.2 give the adjacency rule by the later vertex. The Lean matrix is real and symmetric because undirected graph distance is symmetric.",
+      "hypotheses": "Section 2.1 includes all finite connected threshold graphs on at least two vertices. The surjective cell map expresses the nonempty alternating runs from a zero run to a one run. An arbitrary vertex in the last run is adjacent to every other vertex.",
+      "reviewer": "site-review-OmppTvvBwd17czuFWTC2SPQVnGmHfp1m3FunoQDFTOY",
+      "scope": "Problem 8.4 asks for a uniform upper bound by order across every number of levels and every signature. Problem 8.2 and Conjecture 8.3 classify signatures at fixed levels. The finite computation and Example 6.9(b) are evidence cited with their respective ranges.",
+      "source_statement": "Dionatan R. Schmidt and Fernando C. Tura, arXiv:2612.02794v1, §8 p. 19, Problem 8.4 under “The maximum number of positive eigenvalues”."
+    },
+    "dependencies": "Equation (1.1) supplies the creation-run representation, §2.2 supplies the shortest-path lengths, and §1 supplies inertia. Lean uses SimpleGraph.dist and Matrix.IsHermitian.eigenvalues. The Hermitian characteristic polynomial lists one root per eigenvalue index with multiplicity.",
+    "domains": "The carrier may be any finite vertex type in any universe, and SimpleGraph encodes an undirected loopless graph. For every finite vertex type a decidable equality instance is available classically.",
+    "nonvacuity": "For each n ≥ 2 the sequence consisting of one zero followed by n − 1 ones gives Kₙ. Its two nonempty cells satisfy the adjacency rule, and its distance matrix J − I has one positive eigenvalue.",
+    "preparer": "site-publication-cf42ac9458b09aa7a25cbd90bbb5055826f652de",
+    "reviewer": "site-review-OmppTvvBwd17czuFWTC2SPQVnGmHfp1m3FunoQDFTOY",
+    "source_sha256": "0bb1e6ad8ccad32e6558a88fe7eae60eac00ab0ff3be61935b662fb7dfeb0f6b",
+    "target_digest": "4f605018de1066c0818d58e12ab988769f33a84521ea8f85dbdfe9461d34c8c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dionatan R. Schmidt",
+      "Fernando C. Tura"
+    ],
+    "locator": "arXiv:2612.02794v1, §8, p. 19, Problem 8.4, under “The maximum number of positive eigenvalues”.",
+    "path": "README.md",
+    "prior_credit": "Schmidt and Tura pose the uniform bound in Problem 8.4. They report exhaustive computation of the exact maximum for 2 ≤ n ≤ 18. Their Example 6.9(b) proves attainment for n = 6k + 2 with integer k ≥ 1. TrureTuring contributors prove the uniform upper bound in ThresholdDistance.problem84 at the cited revision, via the positive-count identity at zero and an estimate on the dual tridiagonal matrix.",
+    "revision": "cf42ac9458b09aa7a25cbd90bbb5055826f652de",
+    "sha256": "0bb1e6ad8ccad32e6558a88fe7eae60eac00ab0ff3be61935b662fb7dfeb0f6b"
+  },
+  "source_digest": "0bb1e6ad8ccad32e6558a88fe7eae60eac00ab0ff3be61935b662fb7dfeb0f6b",
+  "sources": {
+    "README.md": {
+      "sha256": "0bb1e6ad8ccad32e6558a88fe7eae60eac00ab0ff3be61935b662fb7dfeb0f6b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Metric\n\nuniverse u\n\n/-- The nonempty alternating runs of a connected threshold graph, in creation order.\nFor distinct vertices, adjacency is determined by the bit of the later run. -/\ndef schmidtTuraThresholdCells {V : Type u} (G : SimpleGraph V) : Prop :=\n  ∃ h : ℕ, ∃ cell : V → Fin (2 * (h + 1)),\n    Function.Surjective cell ∧\n      ∀ v w, G.Adj v w ↔ v ≠ w ∧ (max (cell v) (cell w)).val % 2 = 1\n\n/-- The real matrix of shortest-path lengths. -/\nnoncomputable def schmidtTuraDistance {V : Type u} (G : SimpleGraph V) : Matrix V V ℝ :=\n  fun v w => (G.dist v w : ℝ)\n\ntheorem schmidtTuraDistance_hermitian {V : Type u} (G : SimpleGraph V) :\n    (schmidtTuraDistance G).IsHermitian := by\n  ext v w\n  simp only [Matrix.conjTranspose_apply, star_trivial, schmidtTuraDistance]\n  exact congrArg (fun n : ℕ => (n : ℝ)) SimpleGraph.dist_comm\n\n/-- One index is counted for each strictly positive eigenvalue, with multiplicity. -/\nnoncomputable def schmidtTuraPositiveCount {V : Type u} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℕ :=\n  (Finset.univ.filter (fun i => 0 < (schmidtTuraDistance_hermitian G).eigenvalues i)).card\n\n/-- Schmidt–Tura, arXiv:2612.02794v1, §8, Problem 8.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    2 ≤ Fintype.card V → schmidtTuraThresholdCells G →\n      schmidtTuraPositiveCount G ≤ (Fintype.card V + 4) / 6\n",
+    "state": "preparing",
+    "target_digest": "4f605018de1066c0818d58e12ab988769f33a84521ea8f85dbdfe9461d34c8c9"
+  },
+  "target_id": "proposition"
+}

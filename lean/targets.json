@@ -24,6 +24,30 @@
           "value": "所问的上界只取决于顶点个数。无论构造序列中交替出现的段有多少、每段多长，这个上界都约束距离谱中正特征值的个数。原文构造对无穷多个阶数达到该上界。"
         }
       },
+      "review": {
+        "boundary_cases": "At order two the connected graph is K₂, its distance eigenvalues are 1 and −1, and the bound is one. Sections 2.1 and 2.2 give the n ≥ 2 convention. Zero eigenvalues are excluded by the strict inequality in the filter.",
+        "correspondence": {
+          "conclusion": "For each graph in the stated class, the number of strictly positive eigenvalues counted with multiplicity is at most the floor of (n + 4)/6.",
+          "correspondence": "The frozen bilingual statement and Lean use the same graph class, order, distance entries, positivity test, multiplicity and natural-number quotient.",
+          "definitions": "Section 1 defines the shortest-path distance matrix and counts positive eigenvalues with multiplicity. Its creation sequence (1.1) and §2.2 give the adjacency rule by the later vertex. The Lean matrix is real and symmetric because undirected graph distance is symmetric.",
+          "hypotheses": "Section 2.1 includes all finite connected threshold graphs on at least two vertices. The surjective cell map expresses the nonempty alternating runs from a zero run to a one run. An arbitrary vertex in the last run is adjacent to every other vertex.",
+          "reviewer": "site-review-OmppTvvBwd17czuFWTC2SPQVnGmHfp1m3FunoQDFTOY",
+          "scope": "Problem 8.4 asks for a uniform upper bound by order across every number of levels and every signature. Problem 8.2 and Conjecture 8.3 classify signatures at fixed levels. The finite computation and Example 6.9(b) are evidence cited with their respective ranges.",
+          "source_statement": "Dionatan R. Schmidt and Fernando C. Tura, arXiv:2612.02794v1, §8 p. 19, Problem 8.4 under “The maximum number of positive eigenvalues”."
+        },
+        "dependencies": "Equation (1.1) supplies the creation-run representation, §2.2 supplies the shortest-path lengths, and §1 supplies inertia. Lean uses SimpleGraph.dist and Matrix.IsHermitian.eigenvalues. The Hermitian characteristic polynomial lists one root per eigenvalue index with multiplicity.",
+        "domains": "The carrier may be any finite vertex type in any universe, and SimpleGraph encodes an undirected loopless graph. For every finite vertex type a decidable equality instance is available classically.",
+        "evidence": {
+          "audit_sha256": "dc5f79676415ee2c6a7ff51f19e44d8df73fa67f9ba2e036e9cee23f4fdc7c45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d1dd522387aef96ff5b88f25f98438081df51e400d22af02d3a1d888484c408"
+        },
+        "nonvacuity": "For each n ≥ 2 the sequence consisting of one zero followed by n − 1 ones gives Kₙ. Its two nonempty cells satisfy the adjacency rule, and its distance matrix J − I has one positive eigenvalue.",
+        "preparer": "site-publication-cf42ac9458b09aa7a25cbd90bbb5055826f652de",
+        "reviewer": "site-review-OmppTvvBwd17czuFWTC2SPQVnGmHfp1m3FunoQDFTOY",
+        "source_sha256": "0bb1e6ad8ccad32e6558a88fe7eae60eac00ab0ff3be61935b662fb7dfeb0f6b",
+        "target_digest": "4f605018de1066c0818d58e12ab988769f33a84521ea8f85dbdfe9461d34c8c9"
+      },
       "source": {
         "authors": [
           "Dionatan R. Schmidt",
@@ -35,7 +59,7 @@
         "revision": "cf42ac9458b09aa7a25cbd90bbb5055826f652de",
         "sha256": "0bb1e6ad8ccad32e6558a88fe7eae60eac00ab0ff3be61935b662fb7dfeb0f6b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4f605018de1066c0818d58e12ab988769f33a84521ea8f85dbdfe9461d34c8c9"
     }
   }
