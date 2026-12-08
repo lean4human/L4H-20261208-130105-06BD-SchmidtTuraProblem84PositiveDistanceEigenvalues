@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order two the connected graph is K₂, its distance eigenvalues are 1 and −1, and the bound is one. Sections 2.1 and 2.2 give the n ≥ 2 convention. Zero eigenvalues are excluded by the strict inequality in the filter.",
+      "clause": "finite-order",
+      "conclusion": "Every eligible graph is subject to the bound at its own vertex count.",
+      "definitions": "The graph's order is the cardinality of its vertex type, and SimpleGraph gives the simple undirected structure.",
+      "dependencies": "Equation (1.1) supplies the creation-run representation, §2.2 supplies the shortest-path lengths, and §1 supplies inertia. Lean uses SimpleGraph.dist and Matrix.IsHermitian.eigenvalues. The Hermitian characteristic polynomial lists one root per eigenvalue index with multiplicity.",
+      "hypotheses": "Every integer order at least two is eligible. Each finite carrier admits a decidable equality instance.",
+      "nonvacuity": "For each n ≥ 2 the sequence consisting of one zero followed by n − 1 ones gives Kₙ. Its two nonempty cells satisfy the adjacency rule, and its distance matrix J − I has one positive eigenvalue.",
+      "quantifiers": "The universal binder ranges over every graph on any finite vertex type, with arbitrary vertex labels.",
+      "scope_and_credit": "Problem 8.4 asks for a uniform upper bound by order across every number of levels and every signature. Problem 8.2 and Conjecture 8.3 classify signatures at fixed levels. The finite computation and Example 6.9(b) are evidence cited with their respective ranges. Dionatan R. Schmidt and Fernando C. Tura posed the order bound in the 1 December 2026 preprint. They report exact maxima for orders 2 through 18 and prove attainment for orders 6k+2 with k at least one in Example 6.9(b). The later proof of the uniform upper bound is TrureTuring's ThresholdDistance.problem84. The Git author of the originating Lean proof commit 10dd3fd29bb7737af74ccb0b52a393793c4051f6 is ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the connected graph is K₂, its distance eigenvalues are 1 and −1, and the bound is one. Sections 2.1 and 2.2 give the n ≥ 2 convention. Zero eigenvalues are excluded by the strict inequality in the filter.",
+      "clause": "connected-threshold-creation",
+      "conclusion": "The hypothesis captures precisely the connected threshold graphs in (1.1) and §2.2.",
+      "definitions": "Number maximal creation runs from zero. For distinct vertices the later run, or their shared run, determines adjacency. Conversely concatenate arbitrary enumerations of the nonempty fibers in cell order.",
+      "dependencies": "Equation (1.1) supplies the creation-run representation, §2.2 supplies the shortest-path lengths, and §1 supplies inertia. Lean uses SimpleGraph.dist and Matrix.IsHermitian.eigenvalues. The Hermitian characteristic polynomial lists one root per eigenvalue index with multiplicity.",
+      "hypotheses": "Surjectivity gives positive run sizes. The even number of runs starts at a zero run and ends at an odd run, where any vertex is adjacent to all other vertices.",
+      "nonvacuity": "For each n ≥ 2 the sequence consisting of one zero followed by n − 1 ones gives Kₙ. Its two nonempty cells satisfy the adjacency rule, and its distance matrix J − I has one positive eigenvalue.",
+      "quantifiers": "The witnesses may have any positive number h + 1 of pairs of runs. The adjacency law holds for all vertex pairs.",
+      "scope_and_credit": "Problem 8.4 asks for a uniform upper bound by order across every number of levels and every signature. Problem 8.2 and Conjecture 8.3 classify signatures at fixed levels. The finite computation and Example 6.9(b) are evidence cited with their respective ranges. Dionatan R. Schmidt and Fernando C. Tura posed the order bound in the 1 December 2026 preprint. They report exact maxima for orders 2 through 18 and prove attainment for orders 6k+2 with k at least one in Example 6.9(b). The later proof of the uniform upper bound is TrureTuring's ThresholdDistance.problem84. The Git author of the originating Lean proof commit 10dd3fd29bb7737af74ccb0b52a393793c4051f6 is ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the connected graph is K₂, its distance eigenvalues are 1 and −1, and the bound is one. Sections 2.1 and 2.2 give the n ≥ 2 convention. Zero eigenvalues are excluded by the strict inequality in the filter.",
+      "clause": "real-shortest-path-distance",
+      "conclusion": "The eigenvalues refer to the same real symmetric distance matrix as in the paper.",
+      "definitions": "SimpleGraph.dist measures shortest path length in edges, and the real cast gives the matrix entry of D(G).",
+      "dependencies": "Equation (1.1) supplies the creation-run representation, §2.2 supplies the shortest-path lengths, and §1 supplies inertia. Lean uses SimpleGraph.dist and Matrix.IsHermitian.eigenvalues. The Hermitian characteristic polynomial lists one root per eigenvalue index with multiplicity.",
+      "hypotheses": "The final run supplies a universal vertex, so each pair has a finite path of length at most two.",
+      "nonvacuity": "For each n ≥ 2 the sequence consisting of one zero followed by n − 1 ones gives Kₙ. Its two nonempty cells satisfy the adjacency rule, and its distance matrix J − I has one positive eigenvalue.",
+      "quantifiers": "The V by V matrix includes every ordered vertex pair and has zero on its diagonal.",
+      "scope_and_credit": "Problem 8.4 asks for a uniform upper bound by order across every number of levels and every signature. Problem 8.2 and Conjecture 8.3 classify signatures at fixed levels. The finite computation and Example 6.9(b) are evidence cited with their respective ranges. Dionatan R. Schmidt and Fernando C. Tura posed the order bound in the 1 December 2026 preprint. They report exact maxima for orders 2 through 18 and prove attainment for orders 6k+2 with k at least one in Example 6.9(b). The later proof of the uniform upper bound is TrureTuring's ThresholdDistance.problem84. The Git author of the originating Lean proof commit 10dd3fd29bb7737af74ccb0b52a393793c4051f6 is ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the connected graph is K₂, its distance eigenvalues are 1 and −1, and the bound is one. Sections 2.1 and 2.2 give the n ≥ 2 convention. Zero eigenvalues are excluded by the strict inequality in the filter.",
+      "clause": "strict-positivity-multiplicity",
+      "conclusion": "Taking the cardinality counts all positive eigenvalues with their algebraic multiplicities.",
+      "definitions": "Mathlib's Hermitian eigenvalue family indexes the multiset of real roots of the characteristic polynomial.",
+      "dependencies": "Equation (1.1) supplies the creation-run representation, §2.2 supplies the shortest-path lengths, and §1 supplies inertia. Lean uses SimpleGraph.dist and Matrix.IsHermitian.eigenvalues. The Hermitian characteristic polynomial lists one root per eigenvalue index with multiplicity.",
+      "hypotheses": "Symmetry follows from commutativity of graph distance. The filter tests strict positivity, excluding zero.",
+      "nonvacuity": "For each n ≥ 2 the sequence consisting of one zero followed by n − 1 ones gives Kₙ. Its two nonempty cells satisfy the adjacency rule, and its distance matrix J − I has one positive eigenvalue.",
+      "quantifiers": "Every vertex index contributes once precisely when its eigenvalue is positive.",
+      "scope_and_credit": "Problem 8.4 asks for a uniform upper bound by order across every number of levels and every signature. Problem 8.2 and Conjecture 8.3 classify signatures at fixed levels. The finite computation and Example 6.9(b) are evidence cited with their respective ranges. Dionatan R. Schmidt and Fernando C. Tura posed the order bound in the 1 December 2026 preprint. They report exact maxima for orders 2 through 18 and prove attainment for orders 6k+2 with k at least one in Example 6.9(b). The later proof of the uniform upper bound is TrureTuring's ThresholdDistance.problem84. The Git author of the originating Lean proof commit 10dd3fd29bb7737af74ccb0b52a393793c4051f6 is ElonSG.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the connected graph is K₂, its distance eigenvalues are 1 and −1, and the bound is one. Sections 2.1 and 2.2 give the n ≥ 2 convention. Zero eigenvalues are excluded by the strict inequality in the filter.",
+      "clause": "uniform-floor-bound",
+      "conclusion": "The exact direction is a weak upper bound on the positive count, with equality allowed.",
+      "definitions": "Natural-number division by six rounds down the nonnegative numerator n + 4.",
+      "dependencies": "Equation (1.1) supplies the creation-run representation, §2.2 supplies the shortest-path lengths, and §1 supplies inertia. Lean uses SimpleGraph.dist and Matrix.IsHermitian.eigenvalues. The Hermitian characteristic polynomial lists one root per eigenvalue index with multiplicity.",
+      "hypotheses": "Both hypotheses apply to the same graph G and vertex type. There is no cap on the order or the number of levels.",
+      "nonvacuity": "For each n ≥ 2 the sequence consisting of one zero followed by n − 1 ones gives Kₙ. Its two nonempty cells satisfy the adjacency rule, and its distance matrix J − I has one positive eigenvalue.",
+      "quantifiers": "The inequality is required for every connected threshold graph of permissible order.",
+      "scope_and_credit": "Problem 8.4 asks for a uniform upper bound by order across every number of levels and every signature. Problem 8.2 and Conjecture 8.3 classify signatures at fixed levels. The finite computation and Example 6.9(b) are evidence cited with their respective ranges. Dionatan R. Schmidt and Fernando C. Tura posed the order bound in the 1 December 2026 preprint. They report exact maxima for orders 2 through 18 and prove attainment for orders 6k+2 with k at least one in Example 6.9(b). The later proof of the uniform upper bound is TrureTuring's ThresholdDistance.problem84. The Git author of the originating Lean proof commit 10dd3fd29bb7737af74ccb0b52a393793c4051f6 is ElonSG.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d1dd522387aef96ff5b88f25f98438081df51e400d22af02d3a1d888484c408",
+  "repository": "lean4human/L4H-20261208-130105-06BD-SchmidtTuraProblem84PositiveDistanceEigenvalues",
+  "reviewer_operation": "site-review-OmppTvvBwd17czuFWTC2SPQVnGmHfp1m3FunoQDFTOY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Dionatan R. Schmidt and Fernando C. Tura, arXiv:2612.02794v1, §8 p. 19, Problem 8.4 under “The maximum number of positive eigenvalues”. Equation (1.1), the distance and inertia definitions in §1, and the n ≥ 2 convention and distance rule in §§2.1–2.2 fix all objects in the universal question. The five clause anchors cover the carrier and order, connected threshold structure, distance entries, strictly positive count with multiplicity, and the floor inequality. The preceding attainment family and following exhaustive computation establish the reported bounds within those ranges. The uniform assertion is the full Problem 8.4.",
+  "source_digest": "0bb1e6ad8ccad32e6558a88fe7eae60eac00ab0ff3be61935b662fb7dfeb0f6b",
+  "target_id": "proposition"
+}
